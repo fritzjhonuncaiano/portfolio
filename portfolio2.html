@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fritz Jhon Unciano | System Unit Hands On</title>
+  <style>
+    :root{
+      --bg: #0f2f24;
+      --bg-2: #132d24;
+      --cream: #efe6d8;
+      --gold: #f4b321;
+      --gold-2: #ff9f43;
+      --black: #0a0a0a;
+      --text: #f7f1e8;
+      --muted: #d7ccbc;
+      --card: #1b3b30;
+      --accent: #ff7a3d;
+      --shadow: 0 20px 50px rgba(0,0,0,.25);
+      --radius: 26px;
+    }
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand{
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -.03em;
+    }
+
+    a{
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img{
+      max-width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    section{
+      position: relative;
+      min-height: 100vh;
+      padding: 110px 7% 70px;
+      overflow: hidden;
+    }
+
+    .container{
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .navbar{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 47, 36, .78);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-wrap{
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .brand{
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--cream);
+    }
+
+    .nav-links{
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a{
+      color: white;
+      font-size: .96rem;
+      opacity: .95;
+      transition: .25s;
+    }
+
+    .nav-links a:hover{
+      color: var(--gold);
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #111;
+      font-weight: bold;
+      transition: .25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover{
+      transform: translateY(-3px) scale(1.02);
+      background: #ffc53d;
+    }
+
+    .ticker{
+      position: absolute;
+      left: -10%;
+      width: 120%;
+      white-space: nowrap;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: .18;
+      z-index: 1;
+    }
+
+    .ticker.top{
+      top: 120px;
+      transform: rotate(-4deg);
+    }
+
+    .ticker.bottom{
+      bottom: 80px;
+      transform: rotate(3deg);
+    }
+
+    .ticker-track{
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 18s linear infinite;
+    }
+
+    .ticker span{
+      display: inline-block;
+      font-size: clamp(3.8rem, 9vw, 8rem);
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--gold);
+      text-transform: uppercase;
+      padding-right: 50px;
+      letter-spacing: .03em;
+    }
+
+    @keyframes marquee{
+      0%{ transform: translateX(0); }
+      100%{ transform: translateX(-50%); }
+    }
+
+    .hero{
+      background:
+        linear-gradient(180deg, rgba(15,47,36,.94), rgba(7,18,15,.98)),
+        radial-gradient(circle at top left, rgba(255,159,67,.15), transparent 25%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .eyebrow{
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: .85rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero h1{
+      font-size: clamp(3rem, 8vw, 6.8rem);
+      line-height: .95;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span{
+      color: var(--gold);
+    }
+
+    .hero p{
+      max-width: 650px;
+      font-size: 1.06rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions{
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline{
+      border: 1.5px solid rgba(255,255,255,.25);
+      color: white;
+      background: transparent;
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-card img{
+      width: 100%;
+      height: 540px;
+      border-radius: 20px;
+    }
+
+    .floating-tag{
+      position: absolute;
+      background: var(--gold);
+      color: #111;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .tag-one{
+      top: 26px;
+      left: -22px;
+    }
+
+    .tag-two{
+      bottom: 28px;
+      right: -18px;
+      background: var(--accent);
+      color: white;
+    }
+
+    .section-light{
+      background: var(--cream);
+      color: var(--black);
+    }
+
+    .section-dark{
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .section-title{
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .section-subtitle{
+      max-width: 780px;
+      line-height: 1.8;
+      font-size: 1.04rem;
+      margin-bottom: 40px;
+      opacity: .88;
+    }
+
+    .about-grid{
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .info-card{
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-list{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .pill{
+      display: inline-flex;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #f4efe5;
+      border: 1px solid #e5d8c2;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .about-photo{
+      position: relative;
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    .about-photo img{
+      width: 100%;
+      max-width: 420px;
+      height: 470px;
+      border-radius: 20px;
+    }
+
+    .gallery-grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease;
+    }
+
+    .gallery-card:hover{
+      transform: translateY(-8px);
+    }
+
+    .gallery-card img{
+      height: 350px;
+      width: 100%;
+    }
+
+    .gallery-content{
+      padding: 20px;
+    }
+
+    .gallery-content h3{
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    .gallery-content p{
+      line-height: 1.7;
+      color: #e7dccb;
+    }
+
+    .games-grid{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .game-card{
+      background: white;
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .game-card iframe,
+    .game-card .game-preview{
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1c1c1c, #333);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .game-card h3{
+      font-size: 1.7rem;
+    }
+
+    .game-card p{
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .contact-card{
+      background: linear-gradient(180deg, #111, #1a1a1a);
+      color: white;
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      max-width: 760px;
+    }
+
+    .contact-card p{
+      line-height: 1.8;
+      color: #ddd;
+      margin: 12px 0;
+    }
+
+    footer{
+      background: #0a0a0a;
+      color: #d7d7d7;
+      text-align: center;
+      padding: 22px;
+      font-size: .95rem;
+    }
+
+    .small{
+      font-size: .95rem;
+      opacity: .9;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .about-grid,
+      .gallery-grid,
+      .games-grid{
+        grid-template-columns: 1fr;
+      }
+
+      .info-list{
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card img{
+        height: 420px;
+      }
+
+      .about-photo{
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px){
+      section{
+        padding: 100px 6% 60px;
+      }
+
+      .nav-wrap{
+        padding: 16px 6%;
+      }
+
+      .nav-links{
+        gap: 14px;
+      }
+
+      .hero h1{
+        font-size: 2.8rem;
+      }
+
+      .section-title{
+        font-size: 2.4rem;
+      }
+
+      .ticker span{
+        font-size: 3.4rem;
+      }
+
+      .floating-tag{
+        position: static;
+        display: inline-flex;
+        margin-top: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-wrap">
+      <a href="#home" class="brand">Fritz Jhon</a>
+      <div class="nav-links">
+        <a href="#about">About me</a>
+        <a href="#gallery">Hands On</a>
+        <a href="#games">Games</a>
+        <a href="#contact" class="btn">Get in touch!</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="ticker top">
+      <div class="ticker-track">
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+      </div>
+    </div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Modern Student Portfolio</div>
+        <h1>System Unit <span>Hands On</span></h1>
+        <p>
+          I am <strong>Fritz Jhon Unciano</strong>, a Grade 12 STEM student who enjoys
+          learning through hands-on experience. I am interested in technology, science,
+          badminton, and discovering mysterious things that make learning more exciting.
+        </p>
+
+        <div class="hero-actions">
+    <a href="#about" class="btn">Explore my profile</a>
+    <a href="#games" class="btn btn-outline">View my games</a>
+
+    <!-- Resume Button -->
+    <a href="https://canva.link/c7vkvsiav6zvl4g" class="btn" target="_blank">
+        View Resume
+    </a>
+</div>
+      </div>
+
+      <div class="hero-card">
+        <img src="images/Messenger_creation_99F5CD0D-B916-4126-AB2F-0BCAE9B7B52E.jpeg" alt="Fritz Jhon portrait or system unit photo" />
+        <div class="floating-tag tag-one">Born: September 25, 2009</div>
+        <div class="floating-tag tag-two">Grade 12 STEM</div>
+      </div>
+    </div>
+
+    <div class="ticker bottom">
+      <div class="ticker-track">
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light" id="about">
+    <div class="ticker top">
+      <div class="ticker-track">
+        <span>About Me</span>
+        <span>About Me</span>
+        <span>About Me</span>
+        <span>About Me</span>
+      </div>
+    </div>
+
+    <div class="container about-grid">
+      <div>
+        <h2 class="section-title">Hello, I'm Fritz!</h2>
+        <p class="section-subtitle">
+          I am <strong>Fritz Jhon Unciano</strong>, 16 years old, born on
+          <strong>September 25, 2009</strong>. I am a <strong>Grade 12 student under STEM</strong>.
+          I love playing <strong>badminton</strong>, discovering mysterious things, and studying
+          subjects that challenge my curiosity. My favorite subjects are
+          <strong>Chemistry</strong> and <strong>Biology</strong>.
+        </p>
+
+        <div class="info-card">
+          <h3>Quick Information</h3>
+          <div class="info-list">
+            <div class="pill">Age: 16 years old</div>
+            <div class="pill">Strand: STEM</div>
+            <div class="pill">Favorite: Chemistry</div>
+            <div class="pill">Favorite: Biology</div>
+            <div class="pill">Hobby: Badminton</div>
+            <div class="pill">Interest: Mysteries</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-photo">
+        <img src="images/received_2027685058093751.jpeg" alt="Fritz Jhon second picture" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="gallery">
+    <div class="ticker top">
+      <div class="ticker-track">
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+        <span>System Unit Hands On</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2 class="section-title">System Unit Hands On</h2>
+      <p class="section-subtitle">
+         hands-on work.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="images/received_1655973245620682.jpeg" alt="System unit hands on photo 1" />
+          <div class="gallery-content">
+            <h3>Photo 1</h3>
+            <p>
+              
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="images/received_1657706265495393.jpeg" alt="System unit hands on photo 2" />
+          <div class="gallery-content">
+            <h3>Photo 2</h3>
+            <p>
+    
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="images/1780921900335.jpg" alt="System unit hands on photo 3" />
+          <div class="gallery-content">
+            <h3>Photo 3</h3>
+            <p>
+              
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light" id="games">
+    <div class="ticker top">
+      <div class="ticker-track">
+        <span>My Games</span>
+        <span>My Games</span>
+        <span>My Games</span>
+        <span>My Games</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2 class="section-title">My Two Games</h2>
+      <p class="section-subtitle">
+        I created two simple games as part of my system unit hands-on project. Click
+        the buttons below to play each game and have fun!
+      </p>
+
+      <div class="games-grid">
+        <div class="game-card">
+    
+          </div>
+          <h3>snake game</h3>
+        
+          <a href="snake.html" class="btn">Play Game 1</a>
+        </div>
+
+        <div class="games-grid">
+        <div class="game-card">
+          </div>
+          <h3>flappy bird</h3>
+        
+          <a href="flappybird.html" class="btn">Play Game 2</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="contact">
+    <div class="ticker bottom">
+      <div class="ticker-track">
+        <span>Contact</span>
+        <span>Contact</span>
+        <span>Contact</span>
+        <span>Contact</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="contact-card">
+        <h2 class="section-title">Contact</h2>
+        <p>
+          You can change this section with your real Facebook, email, phone number,
+          or school account.
+        </p>
+        <p><strong>Name:</strong> Fritz Jhon Unciano</p>
+        <p><strong>Email:</strong> youremail@example.com</p>
+        <p><strong>Location:</strong> Philippines</p>
+        <p class="small">
+          Built as a modern portfolio with a moving belt text effect on every section.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Fritz Jhon Unciano - System Unit Hands On Portfolio</p>
+  </footer>
+
+</body>
+</html>
